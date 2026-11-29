@@ -118,7 +118,25 @@ async function cleanup(page) {
   check(/27 €/.test(await costline()) && /98 % billigare/.test(await costline()), `kostnadsraden fel : ${await costline()}`);
   await page.getByRole("table", { name: /Materiallista med antal/ }).waitFor();
 
-  // Gör billigare : ny version med lägre kostnad, och den gamla kan återställas
+  // Verifierade kostnader : en verifierad post kräver källa, och verifieringen sparas och syns i listan
+  check(/0 av 3 poster verifierade/.test(await costline()), `kostnadsraden ska visa 0 av 3 verifierade : ${await costline()}`);
+  await page.getByRole("checkbox", { name: "Verifierad: Mikrokontroller" }).check();
+  await page.getByText("En verifierad post måste ha en källa").waitFor();
+  check(await page.getByRole("button", { name: "Spara materiallistan" }).isDisabled(), "att spara utan källa ska vara spärrat");
+  await page.getByLabel("Källa: Mikrokontroller").fill("Offert 123 från Leverantör AB");
+  await page.getByLabel("Styckpris i euro: Mikrokontroller").fill("5");
+  await axe(page, "idédetalj (redigerbar materiallista)");
+  await page.getByRole("button", { name: "Spara materiallistan" }).click();
+  await page.getByText("Materiallistan är sparad.").waitFor();
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("table", { name: /Materiallista med antal/ }).waitFor();
+  check(/1 av 3 poster verifierade/.test(await costline()), `verifieringen ska sparas : ${await costline()}`);
+  check(/28 €/.test(await costline()), `nytt pris 5 € × 2 + 6 + 12 = 28 € : ${await costline()}`);
+  check((await page.getByLabel("Källa: Mikrokontroller").inputValue()) === "Offert 123 från Leverantör AB", "källan ska sparas");
+  const exportedIdea = await (await api(page, "GET", `/api/ideas/${(await (await api(page, "GET", "/api/ideas")).json()).ideas[0].id}/export.md`)).text();
+  check(exportedIdea.includes("1 av 3 poster är kontrollerade") && exportedIdea.includes("verifierad: Offert 123"), "exporten ska visa vad som är verifierat");
+
+  // Gör billigare : en ny version med lägre kostnad, och den gamla kan återställas
   await page.getByRole("button", { name: "Gör billigare" }).click();
   await page.getByRole("heading", { name: "Resultat: version 2" }).waitFor({ timeout: 30000 });
   // Sidan hämtar den nya versionen efter svaret : vänta in den i stället för att läsa kostnadsraden direkt.
@@ -133,7 +151,8 @@ async function cleanup(page) {
   check((await page.getByRole("table", { name: /Versioner av idén/ }).locator("tbody tr").count()) === 2, "två versioner förväntades");
   await page.getByRole("button", { name: "Återställ version 1" }).click();
   await page.waitForFunction(() => /Version\s*3/.test(document.querySelector(".admin-costline")?.textContent ?? ""), null, { timeout: 15000 });
-  check(/27 €/.test(await costline()), `återställningen ska ge tillbaka kostnaden 27 € : ${await costline()}`);
+  // Version 1 uppdaterades när priset verifierades (28 €), så det är den siffran som kommer tillbaka.
+  check(/28 €/.test(await costline()) && /1 av 3 poster verifierade/.test(await costline()), `återställningen ska ge tillbaka 28 € och verifieringen : ${await costline()}`);
 
   // Redigera och spara
   await page.getByLabel("Titel").fill("Talsyntes för alla");

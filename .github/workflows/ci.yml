@@ -26,6 +26,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # Stoppar kända allvarliga sårbarheter (high/critical) i beroenden. Ett nytt säkerhetsmeddelande kan
+      # göra steget rött utan att koden ändrats : då tar man emot Dependabots uppdatering.
+      - name: Sårbarheter i beroenden
+        run: npm audit --audit-level=high
+
       - name: Types
         run: npm run typecheck
 

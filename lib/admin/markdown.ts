@@ -9,17 +9,22 @@ function bomSection(idea: Idea): string[] {
   const bom = idea.analysis.bom;
   if (bom.length === 0) return [];
   const cost = costSummary(idea.analysis);
+  const allVerified = cost.verified_items === cost.total_items;
   return [
     "## Materiallista och kostnad (uppskattning)",
-    "| Post | Antal | Styckpris | Summa | Billigare alternativ |",
-    "|---|---|---|---|---|",
+    allVerified
+      ? "Alla priser är kontrollerade mot angiven källa."
+      : `**${cost.verified_items} av ${cost.total_items} poster är kontrollerade mot en riktig källa.** Övriga priser är AI-uppskattningar och ska verifieras med offerter innan de används i en budget.`,
+    "",
+    "| Post | Antal | Styckpris | Summa | Status | Billigare alternativ |",
+    "|---|---|---|---|---|---|",
     ...bom.map(
       (r) =>
-        `| ${r.item}${r.note ? ` (${r.note})` : ""} | ${r.quantity} | ${eur(r.unit_cost_eur)} | ${eur(Math.round(r.quantity * r.unit_cost_eur * 100) / 100)} | ${r.cheaper_alternative || "–"} |`,
+        `| ${r.item}${r.note ? ` (${r.note})` : ""} | ${r.quantity} | ${eur(r.unit_cost_eur)} | ${eur(Math.round(r.quantity * r.unit_cost_eur * 100) / 100)} | ${r.verified ? `verifierad${r.source ? `: ${r.source}` : ""}` : "uppskattning"} | ${r.cheaper_alternative || "–"} |`,
     ),
-    `| **Summa** | | | **${eur(cost.unit_cost_eur)}** | |`,
+    `| **Summa** | | | **${eur(cost.unit_cost_eur)}** | | |`,
     "",
-    `Marknadspris för jämförbara lösningar: ${eur(cost.market_price_eur)}.${cost.saving_pct !== null ? ` Uppskattad besparing: ${cost.saving_pct} %.` : ""}`,
+    `Marknadspris för jämförbara lösningar: ${eur(cost.market_price_eur)}.${cost.saving_pct !== null ? ` Uppskattad besparing: ${cost.saving_pct} %${allVerified ? "" : " (bygger delvis på overifierade priser)"}.` : ""}`,
     "",
   ];
 }
