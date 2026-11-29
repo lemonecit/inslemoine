@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import Todo from "@/components/Todo";
 import { SERVICES } from "@/lib/consent";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -14,8 +13,9 @@ export default function Confidentialite() {
   return (
     <LegalPage eyebrow="Vos données" title="Politique de confidentialité">
       <p className="lead">
-        En bref : ce site ne dépose aucun cookie de suivi, n’utilise aucun outil
-        de mesure d’audience et ne fait appel à aucun service tiers. À votre
+        En bref : sur le site lui-même, aucun cookie de suivi, aucun outil de
+        mesure d’audience et aucun service tiers (hors l’hébergeur, qui
+        délivre les pages). À votre
         première visite, une fenêtre vous en informe ; vous la fermez avec
         « J’ai compris ».
       </p>
@@ -61,16 +61,32 @@ export default function Confidentialite() {
         heure, page demandée, type de navigateur) pour assurer la sécurité et
         le bon fonctionnement du service. Ce traitement repose sur
         l’intérêt légitime de l’association à maintenir un service sûr.
-        Durée de conservation : <Todo>durée appliquée par l’hébergeur</Todo>.
-        Lieu de traitement et garanties en cas de transfert hors Union
-        européenne : <Todo>à vérifier auprès de l’hébergeur</Todo>.
+        Cloudflare ne publie pas de durée de conservation unique pour ces
+        journaux techniques : elle est limitée à ce qui est nécessaire à la
+        sécurité et au bon fonctionnement du service. L’association n’en
+        conserve aucune copie et n’active aucun outil de journalisation ni de
+        mesure d’audience sur ce site. Cloudflare, Inc. est établie aux
+        États-Unis et peut traiter ces données dans plusieurs pays. Pour les
+        transferts depuis l’Union européenne, Cloudflare s’appuie sur sa
+        certification au Data Privacy Framework UE–États-Unis et, à défaut, sur
+        les clauses contractuelles types de la Commission européenne (voir la{" "}
+        <a
+          href="https://www.cloudflare.com/privacypolicy/"
+          rel="noopener noreferrer"
+        >
+          politique de confidentialité de Cloudflare
+        </a>
+        ).
       </p>
 
       <h3>Vos messages</h3>
       <p>
         Si vous nous écrivez par courriel, nous utilisons votre adresse et
         votre message uniquement pour vous répondre, et les conservons le
-        temps nécessaire au traitement de votre demande.
+        temps nécessaire au traitement de votre demande. Les messages envoyés à
+        l’adresse de contact transitent par le service de routage d’e-mails de
+        Cloudflare, puis arrivent dans la boîte de réception de l’association,
+        hébergée par Google (Gmail).
       </p>
 
       <h3>Lecteur de documents</h3>
@@ -112,7 +128,7 @@ export default function Confidentialite() {
       </p>
 
       <h2>Mises à jour</h2>
-      <p>Dernière mise à jour : novembre 2026.</p>
+      <p>Dernière mise à jour : 29 novembre 2026.</p>
     </LegalPage>
   );
 }
