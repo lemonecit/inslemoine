@@ -110,4 +110,5 @@ Vérification locale sans rien publier : `npx wrangler deploy --dry-run`.
 - *Web Analytics* (balise automatique « beacon ») : désactivé, sinon un script tiers est ajouté et la politique de confidentialité devient inexacte.
 - *Email Address Obfuscation* : désactivé (Scrape Shield), il remplace le lien `mailto:` par un script.
 - *Rocket Loader* et *Auto Minify* : désactivés (ils modifient les scripts de la page).
-- Après la mise en ligne, refaire le test Lighthouse sur l'adresse publique.
+- Après la mise en ligne, refaire le test Lighthouse sur l'adresse publique (fait le 29 novembre 2026 : Accessibilité 100, Bonnes pratiques 100, SEO 100 ; Performance 94 sur l'accueil).
+- Test manuel avec lecteur d'écran : protocole dans `docs/test-skarmlasare-nvda.md` (suédois). Les résultats alimentent la déclaration d'accessibilité.

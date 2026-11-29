@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import Todo from "@/components/Todo";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,17 +24,21 @@ export default function DeclarationAccessibilite() {
           encore été évaluée par un audit complet.
         </strong>{" "}
         Le site a été conçu pour viser le niveau AA des WCAG 2.2, et le niveau
-        AAA lorsque c’est possible. Nous publierons ici le résultat de
-        l’audit dès qu’il sera réalisé : <Todo>état de conformité, taux de critères respectés et date de l’audit</Todo>.
+        AAA lorsque c’est possible. Un audit complet selon le RGAA 4 est
+        prévu. Sa date et ses résultats (état de conformité et taux de
+        critères respectés) seront publiés ici dès qu’il sera réalisé.
       </p>
 
       <h2>Résultats des tests</h2>
       <p>Les vérifications réalisées à ce jour sont les suivantes.</p>
       <ul>
         <li>
-          Tests automatiques (axe-core et Lighthouse), novembre 2026 : aucune
-          erreur détectée, score d’accessibilité de 100 sur 100. Ces outils ne
-          vérifient qu’une partie des critères.
+          Tests automatiques (axe-core et Lighthouse) : le 29 novembre 2026,
+          sur la version publiée du site, Lighthouse donne un score
+          d’accessibilité de 100 sur 100 pour la page d’accueil et pour cette
+          déclaration. axe-core est exécuté à chaque modification du code et ne
+          signale aucune erreur. Ces outils ne vérifient qu’une partie des
+          critères.
         </li>
         <li>
           Tests manuels au clavier : toutes les pages se parcourent avec la
@@ -48,8 +51,9 @@ export default function DeclarationAccessibilite() {
           renforcé.
         </li>
         <li>
-          Tests avec lecteurs d’écran (NVDA, JAWS, VoiceOver) :{" "}
-          <Todo>à réaliser, avec la date et les versions testées</Todo>.
+          Tests avec lecteurs d’écran : pas encore réalisés. Ils sont prévus
+          avec NVDA (Windows) et VoiceOver (iOS et macOS). La date, les
+          logiciels et leurs versions seront publiés ici.
         </li>
       </ul>
 
@@ -106,27 +110,25 @@ export default function DeclarationAccessibilite() {
 
       <h2>Environnement de test</h2>
       <p>
-        Les vérifications ont été faites avec des navigateurs basés sur
-        Chromium (Chrome et Edge) sous Windows.{" "}
-        <Todo>
-          compléter avec les combinaisons de navigateurs et de lecteurs
-          d’écran testées lors de l’audit
-        </Todo>
+        Les vérifications ont été faites avec Chrome (moteur Chromium) sous
+        Windows et sous Linux. Aucun test n’a encore été réalisé avec Firefox,
+        Safari ou Edge.
       </p>
 
       <h2>Établissement de cette déclaration</h2>
       <p>
-        Cette déclaration a été établie en novembre 2026. Elle sera mise à jour
-        après chaque audit et à chaque évolution importante du site.
+        Cette déclaration a été établie en novembre 2026 et mise à jour le 29
+        novembre 2026. Elle sera mise à jour après chaque audit et à chaque
+        évolution importante du site.
       </p>
 
       <h2>Retour d’information et contact</h2>
       <p>
         Si vous n’arrivez pas à accéder à un contenu ou à un service, ou si vous
         constatez un défaut d’accessibilité, écrivez-nous :{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nous vous répondrons sous{" "}
-        <Todo>délai de réponse, par exemple 5 jours ouvrés</Todo>, et nous
-        pourrons vous fournir le contenu sous une autre forme.
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nous vous
+        répondrons sous 5 jours ouvrés, et nous pourrons vous fournir le
+        contenu sous une autre forme.
       </p>
 
       <h2>Voies de recours</h2>
