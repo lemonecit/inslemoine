@@ -127,7 +127,7 @@ export default function DeclarationAccessibilite() {
         Si vous n’arrivez pas à accéder à un contenu ou à un service, ou si vous
         constatez un défaut d’accessibilité, écrivez-nous :{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nous vous
-        répondrons sous 5 jours ouvrés, et nous pourrons vous fournir le
+        répondrons sous 10 jours ouvrés, et nous pourrons vous fournir le
         contenu sous une autre forme.
       </p>
 
