@@ -12,4 +12,6 @@ export interface Env {
   LLM_API_KEY?: string; // hemlighet (wrangler secret put LLM_API_KEY)
   LLM_MODEL?: string;
   LLM_BASE_URL?: string;
+  // Högsta antal AI-anrop per dygn (UTC). Standard 100.
+  AI_DAILY_LIMIT?: string;
 }

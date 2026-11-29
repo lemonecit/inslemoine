@@ -75,6 +75,14 @@ Vue interne, jamais publique, pour l'analyse de produits d'aide technique (ISO 9
 
 **Données et droit.** Aucune collecte automatique : l'outil ne contacte jamais EASTIN ni une autre base. Chercher sur le site, copier le texte (ou utiliser le signet fourni dans l'onglet Importer) ou charger un CSV/JSON, puis vérifier avant de sauvegarder, dans le respect des conditions d'utilisation de la source. Les intitulés des classes ISO 9999 sont un résumé propre au projet (`lib/admin/iso9999.ts`), pas le texte de la norme. Les textes envoyés à l'IA sont traités par le fournisseur choisi : n'y mettre aucune donnée personnelle. Tout ce que l'IA produit est une estimation à vérifier (coûts, délais, programmes de financement) ; les totaux de Pugh sont recalculés par le code, pas par l'IA.
 
+**Limite quotidienne d'appels IA.** Chaque appel à l'IA est compté dans D1 (table `ai_usage`, migration `0004_ai_usage.sql`, jour UTC) avant d'être envoyé ; au-delà de `AI_DAILY_LIMIT` (variable de `wrangler.jsonc`, 100 par défaut, `0` = aucune limite) le Worker répond 429 et n'appelle plus l'IA. L'outil affiche « AI-anrop idag : x av y » et prévient à 80 %. Ce plafond protège contre une boucle ou un abus ; il ne remplace pas une limite de dépense mensuelle chez le fournisseur.
+
+**Coûts vérifiés.** Dans la nomenclature (BOM), chaque ligne est modifiable (quantité, prix unitaire) et peut être marquée « Verifierad » **avec une source** (lien ou fournisseur) ; l'IA ne peut jamais marquer une ligne comme vérifiée. Le total, la part de lignes vérifiées, l'export Markdown et les ébauches de demande de financement distinguent estimation et prix vérifié. Une nouvelle version « Gör billigare » ne conserve la vérification que pour les lignes dont le prix n'a pas changé.
+
+**Sauvegarde.** `npm run backup:db` exporte la base D1 distante vers `backups/*.sql` (ignoré par Git ; `-- --local` pour la base locale) et vérifie que les tables attendues sont présentes. La sauvegarde contient les notes et analyses : la conserver hors du dépôt et hors des dossiers synchronisés publics. Restauration : `wrangler d1 execute DB --file backups/<fichier>.sql` sur une base vide.
+
+**Dépendances et CI.** Dependabot (`.github/dependabot.yml`) propose chaque semaine les mises à jour npm et GitHub Actions (mineures et correctifs groupés) ; la CI exécute `npm audit --audit-level=high` et échoue en cas de vulnérabilité haute ou critique.
+
 **Tests.** `npm run test:unit` (jeton Access, import, scores, export) et `scripts/admin-check.mjs` (parcours complet dans Chrome avec axe-core, y compris 320 px et réglages extrêmes) contre un Worker local et une fausse IA (`scripts/mock-llm.mjs`), exécutés par la CI.
 
 ## Contrôles automatiques

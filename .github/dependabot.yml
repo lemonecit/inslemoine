@@ -1,0 +1,25 @@
+# Dependabot öppnar pull requests med uppdateringar. CI (lint, typer, build, tillgänglighet, adminflöde)
+# körs på varje förslag, och inget går till main utan att vara grönt.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # Små uppdateringar samlas i en pull request i stället för en per paket.
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"

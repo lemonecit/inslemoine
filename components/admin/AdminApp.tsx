@@ -29,9 +29,10 @@ export default function AdminApp() {
   const hash = useSyncExternalStore(subscribe, getHash, () => "");
   const [ideasKey, setIdeasKey] = useState(0);
   const [brainstorm, setBrainstorm] = useState<BrainstormState>(EMPTY_BRAINSTORM);
-  const { data: status } = useApi<{ email: string; llm_configured: boolean }>("/api/status");
+  const { data: status } = useApi<{ email: string; llm_configured: boolean; ai?: { used: number; limit: number } }>("/api/status");
   const view = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  const aiNearLimit = status?.ai ? status.ai.used >= Math.ceil(status.ai.limit * 0.8) : false;
 
   const ideaId = /^ide\/([\w-]{1,64})$/.exec(hash)?.[1];
   const callId = /^bidrag\/([\w-]{1,64})$/.exec(hash)?.[1];
@@ -62,7 +63,10 @@ export default function AdminApp() {
             <p className="admin-kicker">Institut Lemoine Accessibilité · intern vy</p>
             <h1>Prototypanalys</h1>
           </div>
-          <p className="admin-user">{status ? `Inloggad som ${status.email}` : ""}</p>
+          <p className="admin-user">
+            {status ? `Inloggad som ${status.email}` : ""}
+            {status?.ai && <span className="admin-sub">AI-anrop idag: {status.ai.used} av {status.ai.limit}</span>}
+          </p>
         </div>
         <div className="container">
           <nav aria-label="Adminnavigering">
@@ -83,6 +87,13 @@ export default function AdminApp() {
         {status && !status.llm_configured && (
           <Notice kind="error">
             AI-motorn är inte konfigurerad (LLM_PROVIDER, LLM_MODEL och hemligheten LLM_API_KEY). Du kan hantera produkter och idéer, men inte köra analyser.
+          </Notice>
+        )}
+        {status?.ai && aiNearLimit && (
+          <Notice kind="error">
+            {status.ai.used >= status.ai.limit
+              ? `Dagens gräns för AI-anrop är nådd (${status.ai.limit}). Den nollställs vid midnatt UTC.`
+              : `Du har använt ${status.ai.used} av dagens ${status.ai.limit} AI-anrop.`}
           </Notice>
         )}
         <div ref={view}>

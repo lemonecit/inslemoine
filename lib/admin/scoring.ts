@@ -37,6 +37,9 @@ export type CostSummary = {
   market_price_eur: number | null;
   // Besparing mot marknadspriset i procent (negativ = dyrare än marknaden).
   saving_pct: number | null;
+  // Hur många poster som är kontrollerade mot en riktig källa. Resten är AI-uppskattningar.
+  verified_items: number;
+  total_items: number;
 };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -54,5 +57,27 @@ export function bomTotal(bom: Analysis["bom"]): number | null {
 export function costSummary(analysis: Analysis): CostSummary {
   const unit = bomTotal(analysis.bom);
   const market = analysis.feasibility.market_price_eur;
-  return { unit_cost_eur: unit, market_price_eur: market, saving_pct: savingPercent(unit, market) };
+  return {
+    unit_cost_eur: unit,
+    market_price_eur: market,
+    saving_pct: savingPercent(unit, market),
+    verified_items: analysis.bom.filter((row) => row.verified).length,
+    total_items: analysis.bom.length,
+  };
+}
+
+// AI-svar får aldrig komma med verifierade poster : bara en människa verifierar.
+export function clearVerification(bom: Analysis["bom"]): Analysis["bom"] {
+  return bom.map((row) => ({ ...row, verified: false, source: "" }));
+}
+
+const norm = (s: string) => s.trim().toLowerCase();
+
+// När AI:n tar fram en billigare version behåller poster som är oförändrade (samma namn och samma
+// styckpris) sin verifiering. Ändras namnet eller priset är posten en ny uppskattning.
+export function carryOverVerification(previous: Analysis["bom"], next: Analysis["bom"]): Analysis["bom"] {
+  return next.map((row) => {
+    const same = previous.find((p) => p.verified && norm(p.item) === norm(row.item) && p.unit_cost_eur === row.unit_cost_eur);
+    return same ? { ...row, verified: true, source: same.source } : { ...row, verified: false, source: "" };
+  });
 }

@@ -20,58 +20,147 @@ const eur = (n: number | null) => (n === null ? "okänt" : `${n.toLocaleString("
 
 const SOURCE_LABELS = { initial: "Första analysen", cheaper: "Gjord billigare", restore: "Återställd" } as const;
 
-function BomCard({ analysis }: { analysis: Analysis }) {
-  const cost = costSummary(analysis);
+function BomCard({ idea, onSaved }: { idea: Idea; onSaved: () => void }) {
+  const analysis = idea.analysis;
+  const [rows, setRows] = useState(analysis.bom);
+  const [message, setMessage] = useState<{ kind: "info" | "error"; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const cost = costSummary({ ...analysis, bom: rows });
+  const dirty = JSON.stringify(rows) !== JSON.stringify(analysis.bom);
+  const missingSource = rows.some((r) => r.verified && r.source.trim() === "");
+
+  const update = (index: number, patch: Partial<(typeof rows)[number]>) =>
+    setRows((current) => current.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  const toNumber = (value: string) => {
+    const n = parseFloat(value.replace(",", "."));
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  };
+
+  async function save() {
+    setBusy(true);
+    setMessage(null);
+    try {
+      await api(`/api/ideas/${idea.id}`, { method: "PATCH", body: { analysis: { ...analysis, bom: rows } } });
+      setMessage({ kind: "info", text: "Materiallistan är sparad." });
+      onSaved();
+    } catch (e) {
+      setMessage({ kind: "error", text: errorMessage(e) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="admin-card">
-      <h3>Materiallista och kostnad (uppskattning)</h3>
-      {analysis.bom.length === 0 ? (
+      <h3>Materiallista och kostnad</h3>
+      {rows.length === 0 ? (
         <p className="admin-hint">
           Den här versionen har ingen materiallista. Kör « Gör billigare » nedan, eller skapa idén på nytt, så tas en fram.
         </p>
       ) : (
-        <div className="admin-table-wrap" tabIndex={0} role="region" aria-label="Materiallista">
-          <table className="admin-table">
-            <caption className="visually-hidden">Materiallista med antal, styckpris och summa</caption>
-            <thead>
-              <tr>
-                <th scope="col">Post</th>
-                <th scope="col">Antal</th>
-                <th scope="col">Styckpris</th>
-                <th scope="col">Summa</th>
-                <th scope="col">Billigare alternativ</th>
-              </tr>
-            </thead>
-            <tbody>
-              {analysis.bom.map((r, i) => (
-                <tr key={i}>
-                  <th scope="row">
-                    {r.item}
-                    {r.note && <span className="admin-sub">{r.note}</span>}
-                  </th>
-                  <td>{r.quantity}</td>
-                  <td>{eur(r.unit_cost_eur)}</td>
-                  <td>{eur(Math.round(r.quantity * r.unit_cost_eur * 100) / 100)}</td>
-                  <td>{r.cheaper_alternative || "–"}</td>
+        <>
+          <p className="admin-hint">
+            Priserna är AI-uppskattningar tills du kontrollerar dem mot en riktig källa (offert, webbutik, leverantör). Kryssa i « Verifierad » och ange källan.
+            Du kan också rätta antal och pris.
+          </p>
+          <p role="status">
+            {cost.verified_items} av {cost.total_items} poster verifierade
+            {cost.verified_items < cost.total_items && " : resten är uppskattningar som ska verifieras innan de används i en budget."}
+          </p>
+          <div className="admin-table-wrap" tabIndex={0} role="region" aria-label="Materiallista">
+            <table className="admin-table">
+              <caption className="visually-hidden">Materiallista med antal, styckpris och summa</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Post</th>
+                  <th scope="col">Antal</th>
+                  <th scope="col">Styckpris (€)</th>
+                  <th scope="col">Summa</th>
+                  <th scope="col">Verifierad</th>
+                  <th scope="col">Källa</th>
+                  <th scope="col">Billigare alternativ</th>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Summa per enhet</th>
-                <td />
-                <td />
-                <td>
-                  <strong>{eur(cost.unit_cost_eur)}</strong>
-                </td>
-                <td>
-                  Marknadspris: {eur(cost.market_price_eur)}
-                  {cost.saving_pct !== null && ` · ungefär ${cost.saving_pct} % billigare`}
-                </td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={i}>
+                    <th scope="row">
+                      {r.item}
+                      {r.note && <span className="admin-sub">{r.note}</span>}
+                    </th>
+                    <td>
+                      <input
+                        className="admin-cell-input"
+                        type="number"
+                        min={0}
+                        step="any"
+                        inputMode="decimal"
+                        value={r.quantity}
+                        aria-label={`Antal: ${r.item}`}
+                        onChange={(e) => update(i, { quantity: toNumber(e.target.value) })}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        className="admin-cell-input"
+                        type="number"
+                        min={0}
+                        step="any"
+                        inputMode="decimal"
+                        value={r.unit_cost_eur}
+                        aria-label={`Styckpris i euro: ${r.item}`}
+                        onChange={(e) => update(i, { unit_cost_eur: toNumber(e.target.value) })}
+                      />
+                    </td>
+                    <td>{eur(Math.round(r.quantity * r.unit_cost_eur * 100) / 100)}</td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={r.verified}
+                        aria-label={`Verifierad: ${r.item}`}
+                        onChange={(e) => update(i, { verified: e.target.checked })}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        className="admin-cell-input admin-cell-wide"
+                        value={r.source}
+                        maxLength={300}
+                        aria-label={`Källa: ${r.item}`}
+                        aria-invalid={r.verified && r.source.trim() === ""}
+                        placeholder="t.ex. offert från X, länk"
+                        onChange={(e) => update(i, { source: e.target.value })}
+                      />
+                    </td>
+                    <td>{r.cheaper_alternative || "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Summa per enhet</th>
+                  <td />
+                  <td />
+                  <td>
+                    <strong>{eur(cost.unit_cost_eur)}</strong>
+                  </td>
+                  <td colSpan={3}>
+                    Marknadspris: {eur(cost.market_price_eur)}
+                    {cost.saving_pct !== null && ` · ungefär ${cost.saving_pct} % billigare`}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          {missingSource && <Notice kind="error">En verifierad post måste ha en källa. Ange t.ex. leverantör, offertnummer eller länk.</Notice>}
+          <div className="admin-actions admin-no-print">
+            <button type="button" className="button button-primary" onClick={save} disabled={busy || !dirty || missingSource}>
+              Spara materiallistan
+            </button>
+            {dirty && <span role="status">Osparade ändringar</span>}
+          </div>
+          {message && <Notice kind={message.kind}>{message.text}</Notice>}
+        </>
       )}
     </div>
   );
@@ -453,7 +542,8 @@ function IdeaBody({
       </Notice>
       <p className="admin-costline">
         <strong>Kostnad per enhet:</strong> {eur(cost.unit_cost_eur)} · <strong>Marknad:</strong> {eur(cost.market_price_eur)}
-        {cost.saving_pct !== null && ` · ungefär ${cost.saving_pct} % billigare`} · <strong>Version</strong> {idea.version}
+        {cost.saving_pct !== null && ` · ungefär ${cost.saving_pct} % billigare`}
+        {cost.total_items > 0 && ` · ${cost.verified_items} av ${cost.total_items} poster verifierade`} · <strong>Version</strong> {idea.version}
       </p>
 
       <div className="admin-card admin-no-print">
@@ -544,7 +634,7 @@ function IdeaBody({
         <List items={a.feasibility.risks} />
       </div>
 
-      <BomCard analysis={a} />
+      <BomCard idea={idea} onSaved={onSaved} />
 
       <CheaperCard idea={idea} last={last} onNewVersion={onNewVersion} />
 

@@ -125,7 +125,7 @@ Sätt att sänka kostnaden: byt komponenter mot billigare likvärdiga, ta bort o
 
 Regler:
 - Svara ENDAST med ett giltigt JSON-objekt: { "analysis": <samma struktur som den indata-analysen>, "summary": "...", "changes": [ { "change": "...", "effect": "..." } ] }. Ingen text utanför JSON, inga kodstaket.
-- analysis ska vara en fullständig, uppdaterad analys i exakt samma JSON-struktur och med samma nycklar som indatan (inklusive bom med antal och styckpris i EUR, market_price_eur, pugh med poäng i samma ordning som kriterierna). Behåll titeln om inte innehållet kräver annat. Uppdatera bom, feasibility, beskrivning, nyckelfunktioner, risker och SWOT så att de stämmer med den billigare lösningen. Räkna aldrig ut summor.
+- analysis ska vara en fullständig, uppdaterad analys i exakt samma JSON-struktur och med samma nycklar som indatan (inklusive bom med antal och styckpris i EUR, market_price_eur, pugh med poäng i samma ordning som kriterierna). Behåll titeln om inte innehållet kräver annat. Uppdatera bom, feasibility, beskrivning, nyckelfunktioner, risker och SWOT så att de stämmer med den billigare lösningen. Räkna aldrig ut summor. Fälten verified och source i bom sätts bara av en människa : lägg inte till eller ändra dem.
 - Tillgängligheten (WCAG 2.2 AA som minimum) får inte försämras. Om du tar bort en funktion ska det stå i changes.
 - changes: varje ändring med effect = uppskattad kostnadspåverkan eller konsekvens. summary: en mening om vad som blev billigare totalt.
 - Allt är uppskattningar. Hitta inte på uppgifter. All text på svenska.

@@ -334,6 +334,17 @@ export async function patchIdea(db: D1Database, id: string, patch: IdeaPatch): P
     .bind(...params, id)
     .run();
   if (!result.meta.changes) return null;
+  // En manuell ändring av analysen (t.ex. verifierade priser) gäller den nuvarande versionen : håll
+  // versionshistoriken i takt, så att « Återställ » och kostnadsjämförelsen visar samma siffror.
+  if (patch.analysis !== undefined) {
+    await db
+      .prepare(
+        `UPDATE idea_versions SET analysis = ?1
+         WHERE idea_id = ?2 AND version = (SELECT MAX(version) FROM idea_versions WHERE idea_id = ?2)`,
+      )
+      .bind(JSON.stringify(patch.analysis), id)
+      .run();
+  }
   return getIdea(db, id);
 }
 

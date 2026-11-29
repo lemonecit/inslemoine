@@ -1,5 +1,6 @@
 import type { Env } from "./env";
 import { HttpError } from "./http";
+import { parseDailyLimit, reserveAiCall } from "./usage";
 
 export type LlmRequest = {
   system: string;
@@ -44,6 +45,8 @@ function config(env: Env) {
 // Ett enda anrop, ingen ström : analysen sparas först när hela svaret är kontrollerat.
 export async function callLlm(env: Env, request: LlmRequest): Promise<LlmResponse> {
   const { provider, apiKey, model, base } = config(env);
+  // Spärren kontrolleras efter konfigurationen men före varje nätverksanrop : ett nekat anrop kostar ingenting.
+  await reserveAiCall(env.DB, parseDailyLimit(env.AI_DAILY_LIMIT));
 
   const init: RequestInit =
     provider === "anthropic"

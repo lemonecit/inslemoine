@@ -13,7 +13,7 @@ import {
   type Analysis,
   type Idea,
 } from "../lib/admin/schema";
-import { bomTotal, buildabilityFromDifficulty, costSummary, pughTotals } from "../lib/admin/scoring";
+import { bomTotal, buildabilityFromDifficulty, carryOverVerification, clearVerification, costSummary, pughTotals } from "../lib/admin/scoring";
 
 test("ISO 9999-koder normaliseras och okända klasser nekas", () => {
   assert.equal(normalizeIsoCode("22 03 18"), "22 03 18");
@@ -178,6 +178,79 @@ test("det som verkligen saknas avvisas fortfarande", () => {
   noPugh.pugh.criteria = [];
   assert.equal(AnalysisSchema.safeParse(noPugh).success, false);
   assert.equal(AnalysisSchema.safeParse({}).success, false);
+});
+
+test("verifierade poster räknas, och AI-svar kan aldrig komma med verifiering", () => {
+  const base = costSummary(analysis);
+  assert.equal(base.total_items, 2);
+  assert.equal(base.verified_items, 0);
+
+  const checked = structuredClone(analysis);
+  checked.bom[0].verified = true;
+  checked.bom[0].source = "Offert 123 från Leverantör AB";
+  const summary = costSummary(checked);
+  assert.equal(summary.verified_items, 1);
+  assert.equal(summary.unit_cost_eur, base.unit_cost_eur, "verifiering ändrar inte summan");
+
+  const cleared = clearVerification(checked.bom);
+  assert.ok(cleared.every((r) => !r.verified && r.source === ""));
+});
+
+test("en billigare version behåller verifiering bara för oförändrade poster", () => {
+  const previous = structuredClone(analysis).bom;
+  previous[0].verified = true;
+  previous[0].source = "Offert 123";
+  previous[1].verified = true;
+  previous[1].source = "Webbutik";
+
+  const next = structuredClone(analysis).bom;
+  next[0].item = "  MIKROKONTROLLER "; // samma post, annan skrivning
+  next[1].unit_cost_eur = 0.5; // nytt pris : måste verifieras om
+  const carried = carryOverVerification(previous, next);
+  assert.equal(carried[0].verified, true);
+  assert.equal(carried[0].source, "Offert 123");
+  assert.equal(carried[1].verified, false);
+  assert.equal(carried[1].source, "");
+
+  const added = carryOverVerification(previous, [{ ...next[0], item: "Ny komponent" }]);
+  assert.equal(added[0].verified, false);
+});
+
+test("äldre poster utan verifieringsfält får standardvärden och Markdown visar vad som är verifierat", () => {
+  const old = structuredClone(analysis) as Record<string, any>;
+  old.bom = [{ item: "Gammal rad", quantity: 1, unit_cost_eur: 10 }];
+  const parsed = AnalysisSchema.parse(old);
+  assert.equal(parsed.bom[0].verified, false);
+  assert.equal(parsed.bom[0].source, "");
+  assert.equal(AnalysisSchema.parse({ ...old, bom: [{ item: "X", quantity: 1, unit_cost_eur: 1, verified: "ja" }] }).bom[0].verified, false);
+
+  const verified = structuredClone(analysis);
+  verified.bom[0].verified = true;
+  verified.bom[0].source = "Offert 123";
+  const idea: Idea = {
+    id: "1",
+    title: "Idé",
+    status: "draft",
+    approach: "software",
+    iso_class: "22",
+    grant_fit: 3,
+    buildability: 3,
+    next_sprint: false,
+    notes: "",
+    analysis: verified,
+    model: "m",
+    version: 1,
+    products: [],
+    created_at: "2026-11-29T00:00:00Z",
+    updated_at: "2026-11-29T00:00:00Z",
+  };
+  const md = ideaToMarkdown(idea);
+  assert.ok(md.includes("1 av 2 poster är kontrollerade"), "andelen verifierade ska stå i exporten");
+  assert.ok(md.includes("verifierad: Offert 123"));
+  assert.ok(md.includes("uppskattning"));
+  assert.ok(md.includes("bygger delvis på overifierade priser"));
+  verified.bom[1].verified = true;
+  assert.ok(ideaToMarkdown({ ...idea, analysis: verified }).includes("Alla priser är kontrollerade"));
 });
 
 test("Markdown-exporten innehåller de viktiga avsnitten", () => {

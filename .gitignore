@@ -21,6 +21,9 @@
 .wrangler/
 .dev.vars*
 
+# säkerhetskopior av databasen (innehåller egna uppgifter : checkas aldrig in)
+/backups/
+
 # production
 /build
 

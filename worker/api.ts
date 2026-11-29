@@ -15,7 +15,7 @@ import {
   RestoreRequestSchema,
   type Product,
 } from "../lib/admin/schema";
-import { buildabilityFromDifficulty, costSummary } from "../lib/admin/scoring";
+import { buildabilityFromDifficulty, carryOverVerification, clearVerification, costSummary } from "../lib/admin/scoring";
 import {
   addVersion,
   deleteIdea,
@@ -36,6 +36,7 @@ import type { Env } from "./env";
 import { HttpError, badFormat, fail, json, notFound, parse, readJson, sameOrigin, SECURITY_HEADERS } from "./http";
 import { handleFunding } from "./funding-api";
 import { callLlm, extractJson } from "./llm";
+import { getAiUsage, parseDailyLimit } from "./usage";
 import {
   ANALYSIS_SYSTEM,
   BRAINSTORM_SYSTEM,
@@ -75,7 +76,8 @@ async function analyze(env: Env, body: unknown) {
     throw new HttpError(502, badFormat(parsed.error));
   }
 
-  const analysis = parsed.data;
+  // Ett AI-svar kan inte komma med verifierade priser : bara en människa verifierar.
+  const analysis = { ...parsed.data, bom: clearVerification(parsed.data.bom) };
   return insertIdea(env.DB, {
     analysis,
     grant_fit: analysis.impact.grant_fit,
@@ -124,9 +126,11 @@ async function makeCheaper(env: Env, id: string, body: unknown) {
     throw new HttpError(502, badFormat(parsed.error));
   }
 
+  // AI:n verifierar aldrig själv : poster som är oförändrade behåller en människas verifiering, nya blir uppskattningar.
+  const nextAnalysis = { ...parsed.data.analysis, bom: carryOverVerification(idea.analysis.bom, parsed.data.analysis.bom) };
   const before = costSummary(idea.analysis).unit_cost_eur;
-  const after = costSummary(parsed.data.analysis).unit_cost_eur;
-  const updated = await addVersion(env.DB, id, parsed.data.analysis, "cheaper", {
+  const after = costSummary(nextAnalysis).unit_cost_eur;
+  const updated = await addVersion(env.DB, id, nextAnalysis, "cheaper", {
     summary: parsed.data.summary,
     changes: parsed.data.changes,
   });
@@ -176,7 +180,7 @@ export async function handleApi(request: Request, env: Env, email: string): Prom
   try {
     if (path === "/api/status" && method === "GET") {
       const llmConfigured = Boolean(env.LLM_PROVIDER && env.LLM_API_KEY && env.LLM_MODEL);
-      return json({ email, llm_configured: llmConfigured });
+      return json({ email, llm_configured: llmConfigured, ai: await getAiUsage(env.DB, parseDailyLimit(env.AI_DAILY_LIMIT)) });
     }
 
     if (path === "/api/products") {

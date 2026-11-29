@@ -93,12 +93,16 @@ const Approach = z.preprocess((v) => {
 }, z.enum(["software", "3d_print", "hybrid"]));
 
 // En rad i materiallistan (hårdvara, material, licens eller drift). Summor räknas av koden.
+// « verified » betyder att priset är kontrollerat mot en riktig källa (offert, webbbutik, avtal) som anges
+// i « source ». AI:n sätter aldrig verified : det görs bara av en människa i verktyget.
 export const BomItemSchema = z.object({
   item: ShortText(200),
   quantity: z.preprocess(toNumber, z.number().min(0)).transform((n) => Math.min(n, 100_000)),
   unit_cost_eur: Money,
   note: OptText(400),
   cheaper_alternative: OptText(400),
+  verified: z.preprocess((v) => v === true, z.boolean()),
+  source: OptText(300),
 });
 export type BomItem = z.output<typeof BomItemSchema>;
 
