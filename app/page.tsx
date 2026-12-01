@@ -176,6 +176,53 @@ export default function Home() {
         </section>
 
         <section
+          id="outils"
+          className="section"
+          aria-labelledby="titre-outils"
+        >
+          <div className="container">
+            <p className="eyebrow">Sur ce site</p>
+            <h2 id="titre-outils">Des outils pour lire à votre façon</h2>
+            <p className="prose">
+              Nous appliquons ce que nous défendons&nbsp;: chaque personne peut
+              adapter l&rsquo;affichage à ses besoins, sans rien installer.
+              Vos réglages restent sur votre appareil.
+            </p>
+            <ul className="cards">
+              <li className="card">
+                <h3>Menu «&nbsp;Accessibilité&nbsp;»</h3>
+                <p>
+                  Taille du texte, contraste renforcé (noir sur blanc ou jaune
+                  sur noir), espacement, police de lecture facilitée et
+                  réduction des animations.
+                </p>
+              </li>
+              <li className="card">
+                <h3>Loupe au clavier</h3>
+                <p>
+                  Chaque élément atteint avec la touche Tab peut être affiché
+                  en très grand.
+                </p>
+              </li>
+              <li className="card">
+                <h3>Lire en grand</h3>
+                <p>
+                  Les textes s&rsquo;ouvrent en grand format, avec une version
+                  «&nbsp;facile à lire&nbsp;».
+                </p>
+              </li>
+              <li className="card">
+                <h3>Documents PDF lisibles</h3>
+                <p>
+                  Un document PDF s&rsquo;affiche en texte adapté à vos
+                  réglages, directement dans votre navigateur.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section
           id="engagement"
           className="section section-alt"
           aria-labelledby="titre-engagement"
