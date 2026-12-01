@@ -14,10 +14,12 @@ export const SITE_SLOGAN = "Pour un monde numérique sans barrières.";
 export const SITE_TOPICS = [
   "Accessibilité numérique",
   "Inclusion numérique",
+  "Handicap et numérique",
   "WCAG",
   "RGAA",
   "Logiciels open source",
 ];
 
+// Ne décrit que la mission de l'association, pas de prestations non encore proposées.
 export const SITE_DESCRIPTION =
-  "Association française dédiée à l’inclusion numérique : audits d’accessibilité, solutions open-source et formations conformes aux normes WCAG et RGAA.";
+  "Association française pour l’inclusion numérique : solutions open-source accessibles et accompagnement des organisations vers un web conforme aux WCAG et au RGAA.";
