@@ -17,7 +17,12 @@ export default function MentionsLegales() {
         1<sup>er</sup> juillet 1901.
       </p>
       <ul>
-        <li>Numéro RNA : W751287217 (Préfecture de police de Paris)</li>
+        <li>Dénomination : INSTITUT LEMOINE ACCESSIBILITE</li>
+        <li>Numéro RNA : W751287217</li>
+        <li>
+          Publication au JOAFE : n° 20260048, annonce n° 2258 du 1
+          <sup>er</sup> décembre 2026
+        </li>
         <li>Siège social : 1 rue d’Enghien, 75010 Paris, France</li>
         <li>Directeur de la publication : Pierre Lemon, Président</li>
         <li>
