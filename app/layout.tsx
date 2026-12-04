@@ -2,6 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Lexend } from "next/font/google";
 import { INIT_SCRIPT } from "@/lib/a11y-prefs";
 import {
+  CONTACT_EMAIL,
+  ORG_CITY,
+  ORG_POSTAL_CODE,
+  ORG_RNA,
+  ORG_SIREN,
+  ORG_STREET,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_SLOGAN,
@@ -70,16 +76,30 @@ const structuredData = {
       "@type": "NGO",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
+      legalName: "INSTITUT LEMOINE ACCESSIBILITE",
       url: SITE_URL,
+      email: CONTACT_EMAIL,
       description: SITE_DESCRIPTION,
       slogan: SITE_SLOGAN,
       knowsAbout: SITE_TOPICS,
       areaServed: "FR",
       foundingLocation: "Paris, France",
+      identifier: [
+        { "@type": "PropertyValue", propertyID: "RNA", value: ORG_RNA },
+        { "@type": "PropertyValue", propertyID: "SIREN", value: ORG_SIREN.replace(/\s/g, "") },
+      ],
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Paris",
+        streetAddress: ORG_STREET,
+        postalCode: ORG_POSTAL_CODE,
+        addressLocality: ORG_CITY,
         addressCountry: "FR",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: CONTACT_EMAIL,
+        availableLanguage: "fr",
       },
     },
     {

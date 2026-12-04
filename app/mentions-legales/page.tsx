@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, ORG_CITY, ORG_POSTAL_CODE, ORG_RNA, ORG_SIREN, ORG_STREET } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -18,13 +18,13 @@ export default function MentionsLegales() {
       </p>
       <ul>
         <li>Dénomination : INSTITUT LEMOINE ACCESSIBILITE</li>
-        <li>Numéro RNA : W751287217</li>
-        <li>Numéro SIREN : 133 523 639</li>
+        <li>Numéro RNA : {ORG_RNA}</li>
+        <li>Numéro SIREN : {ORG_SIREN}</li>
         <li>
           Publication au JOAFE : n° 20260048, annonce n° 2258 du 1
           <sup>er</sup> décembre 2026
         </li>
-        <li>Siège social : 1 rue d’Enghien, 75010 Paris, France</li>
+        <li>Siège social : {ORG_STREET}, {ORG_POSTAL_CODE} {ORG_CITY}, France</li>
         <li>Directeur de la publication : Pierre LEMON, Président</li>
         <li>
           Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -84,6 +84,8 @@ export default function MentionsLegales() {
         Le traitement des données personnelles est décrit dans la{" "}
         <Link href="/confidentialite" prefetch={false}>politique de confidentialité</Link>.
       </p>
+
+      <p>Dernière mise à jour : 4 décembre 2026.</p>
     </LegalPage>
   );
 }

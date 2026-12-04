@@ -9,6 +9,13 @@ export const CONTACT_EMAIL = "contact@institut-lemoine.fr";
 
 export const SITE_NAME = "Institut Lemoine Accessibilité";
 
+// Uppgifter om föreningen som visas i sidfot, mentions légales och strukturerad data.
+export const ORG_RNA = "W751287217";
+export const ORG_SIREN = "133 523 639";
+export const ORG_STREET = "1 rue d’Enghien";
+export const ORG_POSTAL_CODE = "75010";
+export const ORG_CITY = "Paris";
+
 export const SITE_SLOGAN = "Pour un monde numérique sans barrières.";
 
 export const SITE_TOPICS = [
