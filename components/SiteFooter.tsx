@@ -24,7 +24,7 @@ export default function SiteFooter() {
           </p>
           <p>
             <strong>Président et directeur de la publication :</strong> Pierre
-            Lemon
+                        LEMON
           </p>
           <p>
             <strong>Contact :</strong>{" "}

@@ -25,7 +25,7 @@ export default function MentionsLegales() {
           <sup>er</sup> décembre 2026
         </li>
         <li>Siège social : 1 rue d’Enghien, 75010 Paris, France</li>
-        <li>Directeur de la publication : Pierre Lemon, Président</li>
+        <li>Directeur de la publication : Pierre LEMON, Président</li>
         <li>
           Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </li>
