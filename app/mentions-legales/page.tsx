@@ -19,6 +19,7 @@ export default function MentionsLegales() {
       <ul>
         <li>Dénomination : INSTITUT LEMOINE ACCESSIBILITE</li>
         <li>Numéro RNA : W751287217</li>
+        <li>Numéro SIREN : 133 523 639</li>
         <li>
           Publication au JOAFE : n° 20260048, annonce n° 2258 du 1
           <sup>er</sup> décembre 2026

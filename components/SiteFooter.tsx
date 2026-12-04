@@ -14,7 +14,23 @@ export default function SiteFooter() {
             <span>Accessibilité</span>
           </span>
         </BrandLink>
-        <p>© Association loi 1901 — Paris.</p>
+        <address className="footer-identity">
+          <p>Association régie par la loi du 1<sup>er</sup> juillet 1901</p>
+          <p>
+            <strong>RNA :</strong> W751287217 | <strong>SIREN :</strong> 133 523 639
+          </p>
+          <p>
+            <strong>Siège social :</strong> 1 rue d’Enghien, 75010 Paris, France
+          </p>
+          <p>
+            <strong>Président et directeur de la publication :</strong> Pierre
+            Lemon
+          </p>
+          <p>
+            <strong>Contact :</strong>{" "}
+            <a href="mailto:pierre@institut-lemoine.fr">pierre@institut-lemoine.fr</a>
+          </p>
+        </address>
         <nav aria-label="Informations légales">
           <ul className="footer-links">
             <li>

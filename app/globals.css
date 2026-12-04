@@ -1334,6 +1334,10 @@ address {
   gap: 1rem 2rem;
 }
 
+.footer-identity {
+  font-style: normal;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
