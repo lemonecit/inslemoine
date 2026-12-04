@@ -39,6 +39,19 @@ export default function SiteFooter() {
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </p>
         </address>
+        <nav aria-label="L’association">
+          <ul className="footer-links">
+            <li>
+              <Link href="/a-propos" prefetch={false}>À propos</Link>
+            </li>
+            <li>
+              <Link href="/nos-projets" prefetch={false}>Nos projets</Link>
+            </li>
+            <li>
+              <Link href="/nous-soutenir" prefetch={false}>Nous soutenir</Link>
+            </li>
+          </ul>
+        </nav>
         <nav aria-label="Informations légales">
           <ul className="footer-links">
             <li>

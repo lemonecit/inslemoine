@@ -7,6 +7,7 @@ import {
   ORG_POSTAL_CODE,
   ORG_RNA,
   ORG_SIREN,
+  ORG_SIRET,
   ORG_STREET,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -87,6 +88,7 @@ const structuredData = {
       identifier: [
         { "@type": "PropertyValue", propertyID: "RNA", value: ORG_RNA },
         { "@type": "PropertyValue", propertyID: "SIREN", value: ORG_SIREN.replace(/\s/g, "") },
+        { "@type": "PropertyValue", propertyID: "SIRET", value: ORG_SIRET.replace(/\s/g, "") },
       ],
       address: {
         "@type": "PostalAddress",

@@ -16,6 +16,9 @@ ${SITE_NAME} est une association française à but non lucratif (loi 1901), bas�
 ## Pages
 
 - [Accueil](${SITE_URL}/): présentation, actions, engagement et contact
+- [À propos](${SITE_URL}/a-propos): mission de l'association
+- [Nos projets](${SITE_URL}/nos-projets): outils libres, audit et sensibilisation, formation
+- [Nous soutenir](${SITE_URL}/nous-soutenir): adhésion, dons, partenariats
 - [Déclaration d'accessibilité](${SITE_URL}/declaration-accessibilite): état de conformité du site
 - [Mentions légales](${SITE_URL}/mentions-legales)
 - [Politique de confidentialité](${SITE_URL}/confidentialite): aucun cookie, aucun service tiers

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { CONTACT_EMAIL, ORG_CITY, ORG_POSTAL_CODE, ORG_RNA, ORG_SIREN, ORG_STREET } from "@/lib/site";
+import { CONTACT_EMAIL, ORG_CITY, ORG_POSTAL_CODE, ORG_RNA, ORG_SIREN, ORG_SIRET, ORG_STREET } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -20,6 +20,7 @@ export default function MentionsLegales() {
         <li>Dénomination : INSTITUT LEMOINE ACCESSIBILITE</li>
         <li>Numéro RNA : {ORG_RNA}</li>
         <li>Numéro SIREN : {ORG_SIREN}</li>
+        <li>Numéro SIRET : {ORG_SIRET}</li>
         <li>
           Publication au JOAFE : n° 20260048, annonce n° 2258 du 1
           <sup>er</sup> décembre 2026
