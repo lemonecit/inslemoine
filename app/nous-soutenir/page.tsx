@@ -14,21 +14,23 @@ export default function NousSoutenirPage() {
     <LegalPage eyebrow="Agir avec nous" title="Nous soutenir">
       <p>
         <strong>Institut Lemoine Accessibilité</strong> est une association
-        indépendante financée par les dons, les adhésions et les subventions
-        dédiées à l’inclusion numérique.
+        indépendante qui a vocation à être financée par les dons, les
+        adhésions et les subventions dédiées à l’inclusion numérique.
       </p>
       <p>
-        Votre soutien permet de maintenir nos outils d’accessibilité gratuits
-        et accessibles à tous, et de financer nos actions de formation.
+        Votre soutien permettra de maintenir nos outils d’accessibilité
+        gratuits et accessibles à tous, et de financer nos actions de
+        formation.
       </p>
       <ul>
         <li>
           <strong>Adhérer à l’association</strong> ou{" "}
-          <strong>faire un don ponctuel / mensuel</strong> (via notre espace
-          sécurisé HelloAsso, sans frais pour l’association).
+          <strong>faire un don</strong> : contactez-nous directement à{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> pour obtenir
+          nos coordonnées bancaires ou connaître les modalités d’adhésion.
         </li>
         <li>
-          <strong>Partenariats et mécénat :</strong> contactez-nous à{" "}
+          <strong>Partenariats et mécénat :</strong> écrivez-nous à{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> pour
           soutenir un projet spécifique ou collaborer sur une initiative
           d’accessibilité.
