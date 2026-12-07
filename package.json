@@ -15,25 +15,25 @@
     "postinstall": "node scripts/copy-pdf-worker.mjs"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.0",
     "pdfjs-dist": "^6.5.438",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261121.1",
+    "@cloudflare/workers-types": "^5.20261202.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "axe-core": "^4.14.1",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "playwright-core": "^1.65.1",
+    "eslint-config-next": "16.5.0",
+    "playwright-core": "^1.65.2",
     "serve": "^14.2.8",
     "serve-handler": "^6.1.8",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.171.0"
   }
 }
