@@ -7,6 +7,9 @@ export const SITE_URL = (
 // Adresse de contact : la boîte doit exister chez le fournisseur du nom de domaine.
 export const CONTACT_EMAIL = "contact@institut-lemoine.fr";
 
+export const DONATION_URL =
+  "https://www.helloasso.com/associations/institut-lemoine-accessibilite/formulaires/1";
+
 export const SITE_NAME = "Institut Lemoine Accessibilité";
 
 // Uppgifter om föreningen som visas i sidfot, mentions légales och strukturerad data.

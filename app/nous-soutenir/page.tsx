@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, DONATION_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Nous soutenir",
@@ -22,10 +22,21 @@ export default function NousSoutenirPage() {
         gratuits et accessibles à tous, et de financer nos actions de
         formation.
       </p>
+      <p>
+        <a className="button button-primary" href={DONATION_URL}>
+          Faire un don en ligne sur HelloAsso{" "}
+          <span aria-hidden="true">→</span>
+        </a>
+      </p>
       <ul>
         <li>
+          <strong>Faire un don en ligne :</strong> via notre{" "}
+          <a href={DONATION_URL}>formulaire de don sécurisé sur HelloAsso</a>{" "}
+          (campagne «&nbsp;Soutenir l’accessibilité numérique pour tous&nbsp;»).
+        </li>
+        <li>
           <strong>Adhérer à l’association</strong> ou{" "}
-          <strong>faire un don</strong> : contactez-nous directement à{" "}
+          <strong>donner par virement</strong> : contactez-nous directement à{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> pour obtenir
           nos coordonnées bancaires ou connaître les modalités d’adhésion.
         </li>
