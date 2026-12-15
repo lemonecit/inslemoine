@@ -39,8 +39,11 @@ export default function Home() {
               Pour un monde numérique sans barrières.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#contact">
-                Nous contacter <span aria-hidden="true">→</span>
+              <a className="button button-primary" href={DONATION_URL}>
+                Faire un don sur HelloAsso <span aria-hidden="true">→</span>
+              </a>
+              <a className="button button-outline" href="#contact">
+                Nous contacter
               </a>
               <a className="button button-outline" href="#nos-actions">
                 Découvrir nos actions

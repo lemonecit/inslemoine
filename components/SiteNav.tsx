@@ -6,8 +6,8 @@ const LINKS = [
   { href: "#qui-sommes-nous", label: "Qui sommes-nous\u00a0?" },
   { href: "#nos-actions", label: "Nos actions" },
   { href: "#engagement", label: "Engagement" },
-  { href: "#soutenir", label: "Faire un don" },
-  { href: "#contact", label: "Contact", cta: true },
+  { href: "#contact", label: "Contact" },
+  { href: "#soutenir", label: "Faire un don", cta: true },
 ];
 
 // Sur ordinateur la navigation est toujours visible ; sur mobile elle se replie
