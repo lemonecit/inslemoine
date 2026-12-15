@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible, Lexend } from "next/font/google";
 import { INIT_SCRIPT } from "@/lib/a11y-prefs";
 import {
   CONTACT_EMAIL,
+  DONATION_URL,
   ORG_CITY,
   ORG_POSTAL_CODE,
   ORG_RNA,
@@ -102,6 +103,19 @@ const structuredData = {
         contactType: "customer support",
         email: CONTACT_EMAIL,
         availableLanguage: "fr",
+      },
+      potentialAction: {
+        "@type": "DonateAction",
+        name: "Faire un don sur HelloAsso",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: DONATION_URL,
+          actionPlatform: [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform",
+          ],
+        },
+        recipient: { "@id": `${SITE_URL}/#organization` },
       },
     },
     {
