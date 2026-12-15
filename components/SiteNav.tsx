@@ -6,6 +6,7 @@ const LINKS = [
   { href: "#qui-sommes-nous", label: "Qui sommes-nous\u00a0?" },
   { href: "#nos-actions", label: "Nos actions" },
   { href: "#engagement", label: "Engagement" },
+  { href: "#soutenir", label: "Faire un don" },
   { href: "#contact", label: "Contact", cta: true },
 ];
 

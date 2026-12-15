@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AccessibilityMenu from "@/components/AccessibilityMenu";
 import BrandLink from "@/components/BrandLink";
 import BrandMark from "@/components/BrandMark";
@@ -6,7 +7,7 @@ import HeroArt from "@/components/HeroArt";
 import PdfReader from "@/components/PdfReader";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, DONATION_URL } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -250,6 +251,35 @@ export default function Home() {
               Lire en grand
               <span className="visually-hidden"> : Notre engagement</span>
             </button>
+          </div>
+        </section>
+
+        <section
+          id="soutenir"
+          className="section"
+          aria-labelledby="titre-soutenir"
+        >
+          <div className="container">
+            <p className="eyebrow">Agir avec nous</p>
+            <h2 id="titre-soutenir">Soutenir notre mission</h2>
+            <p className="prose lead">
+              L&rsquo;Institut Lemoine Accessibilité est une association
+              indépendante. Vos dons nous permettent de développer et de
+              maintenir des outils d&rsquo;accessibilité gratuits et
+              open-source, et de financer nos actions de formation.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={DONATION_URL}>
+                Faire un don sur HelloAsso <span aria-hidden="true">→</span>
+              </a>
+              <Link
+                className="button button-outline"
+                href="/nous-soutenir"
+                prefetch={false}
+              >
+                Autres façons de soutenir
+              </Link>
+            </div>
           </div>
         </section>
 
